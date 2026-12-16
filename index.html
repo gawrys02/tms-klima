@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -102,15 +102,18 @@
       </div>
     </div>
 
-    <figure class="hexes" aria-hidden="true">
-      <svg viewBox="0 0 520 520">
+    <figure class="hexes">
+      <svg viewBox="0 0 520 520" aria-hidden="true">
         <polygon class="hx-line" points="388,20 474,70 474,170 388,220 302,170 302,70"/>
         <polygon class="hx-navy" points="230,70 400,168 400,364 230,462 60,364 60,168"/>
         <polygon class="hx-orange" points="440,330 486,357 486,410 440,437 394,410 394,357"/>
         <polygon class="hx-sky" points="92,40 130,62 130,106 92,128 54,106 54,62"/>
         <image href="img/znak-jasny.png" x="150" y="175" width="160" height="181"/>
       </svg>
-      <figcaption class="hexes__tag"><b>Gwarancja na montaż</b></figcaption>
+      <figcaption class="hexes__tag">
+        <button type="button" class="gtip" aria-expanded="false" aria-controls="gtip-pop"><b>Gwarancja na montaż</b><span class="gtip__i" aria-hidden="true">i</span></button>
+        <span class="gtip__pop" id="gtip-pop" role="tooltip"><b>Nawet do 5 lat gwarancji</b> na urządzenia.</span>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -318,6 +321,6 @@
   <a href="#zapytanie" class="mbar__go">Zapytanie</a>
 </div>
 
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>

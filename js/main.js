@@ -43,3 +43,12 @@
       .then(function () { btn.disabled = false; });
   });
 })();
+
+// Okienko gwarancji: na telefonie otwiera się dotknięciem, zamyka drugim dotknięciem albo klawiszem Esc.
+(function () {
+  var b = document.querySelector('.gtip');
+  if (!b) return;
+  b.addEventListener('click', function () { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+  document.addEventListener('click', function (e) { if (!b.contains(e.target)) b.setAttribute('aria-expanded', 'false'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') b.setAttribute('aria-expanded', 'false'); });
+})();
