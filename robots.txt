@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gawrys02.github.io/tms-klima/sitemap.xml
