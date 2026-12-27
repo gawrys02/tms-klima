@@ -1,8 +1,8 @@
-// TMS Klima. Adres usługi formularza (np. Formspree) wpisz w data-endpoint przy <form id="form">.
-// Dopóki jest pusty, formularz otwiera gotowego maila do biura.
+// TMS Klima. Zapytania z formularza trafiają do aplikacji Wirtualne biuro, na listę firmy TMS-KLIMA.
+// Klucz i token są publiczne: pozwalają tylko dodać zapytanie. Token jest w aplikacji: Firma i konto, link do formularza.
 {
   const $ = id => document.getElementById(id);
-  const TEL = '790 669 333', MAIL = 'biuro@tms-klima.com';
+  const TEL = '790 669 333', BIURO = { url: 'https://slklemqnsmgtswkmfifa.supabase.co/rest/v1/rpc/lead_submit', key: 'sb_publishable_I_8-zU2rHa7rrClKnHJckg_BsX09b_G', token: 'd1e7644a-8969-408c-aa98-559247817e57' };
 
   // Pilot na stronie głównej
   const room = $('room');
@@ -154,19 +154,19 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!check()) return;
-    const url = form.dataset.endpoint;
-    if (!url) {
-      location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Zapytanie ze strony: ' + form.elements.rodzaj.value)}&body=${encodeURIComponent(body())}`;
-      say(`Otwieramy maila z gotową treścią. Wystarczy go wysłać. Jeśli nic się nie otworzyło, zadzwoń: ${TEL}.`);
-      return;
-    }
     const b = $('send');
     b.disabled = true; say('Wysyłanie…');
     try {
-      const r = await fetch(url, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!r.ok) throw new Error(r.status);
+      const v = n => form.elements[n].value.trim();
+      // Pole niewidoczne dla ludzi wypełniają tylko boty, ich zgłoszeń nie wysyłamy.
+      if (!v('_gotcha')) {
+        const who = v('imie').length < 3 ? `${v('imie')} (ze strony www)`.trim() : v('imie');
+        const r = await fetch(BIURO.url, { method: 'POST', headers: { apikey: BIURO.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ t: BIURO.token, who, tel: v('telefon'), addr: v('miejscowosc'), what: `${v('rodzaj')}: ${v('opis')}` }) });
+        if (!r.ok) throw new Error(r.status);
+      }
       form.reset(); say('Zapytanie wysłane. Oddzwonimy.');
-    } catch { say(`Nie udało się wysłać. Zadzwoń: ${TEL}.`, true); }
+    } catch { say(`Nie udało się wysłać. Zadzwoń: ${TEL} albo wyślij to SMS-em.`, true); }
     b.disabled = false;
   });
 
